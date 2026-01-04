@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMAR STORE - شحن روبكس</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>OMAR STORE</h1>
+    <p>متجر شحن روبكس الرسمي</p>
+</header>
+
+<section class="owner-info">
+    <div class="contact-info">
+        <span>📞 01287754157</span>
+        <span>📧 aljnmr706@gmail.com</span>
+        <a href="https://www.facebook.com/share/1E9Q5FtKuG/" target="_blank">صفحة الفيسبوك</a>
+    </div>
+</section>
+
+<section class="payment-methods">
+    <h2>طرق الدفع المتاحة:</h2>
+    <div class="payment-icons">
+        <div class="payment-method">
+            <div class="payment-icon">💳</div>
+            <span>فودافون كاش</span>
+        </div>
+        <div class="payment-method">
+            <div class="payment-icon">📱</div>
+            <span>اورنچ كاش</span>
+        </div>
+    </div>
+    <div class="payment-note">
+        <p>رقم فودافون كاش: <strong>01287754157</strong></p>
+        <p>رقم اورنچ كاش: <strong>01287754157</strong></p>
+        <p class="note">⚠️ بعد التحويل، احفظ الإيصال أو خذ سكرين شوت للإيصال</p>
+    </div>
+</section>
+
+<main class="packs" id="packCards">
+    <div class="card" onclick="selectPack(125)">
+        <h2>125 Robux</h2>
+        <span class="coins">40 Coins</span>
+        <span class="price">~35 جنيه</span>
+        <small>فودافون/اورنچ كاش</small>
+    </div>
+    <div class="card" onclick="selectPack(250)">
+        <h2>250 Robux</h2>
+        <span class="coins">80 Coins</span>
+        <span class="price">~70 جنيه</span>
+        <small>فودافون/اورنچ كاش</small>
+    </div>
+    <div class="card" onclick="selectPack(500)">
+        <h2>500 Robux</h2>
+        <span class="coins">160 Coins</span>
+        <span class="price">~140 جنيه</span>
+        <small>فودافون/اورنچ كاش</small>
+    </div>
+    <div class="card" onclick="selectPack(750)">
+        <h2>750 Robux</h2>
+        <span class="coins">240 Coins</span>
+        <span class="price">~210 جنيه</span>
+        <small>فودافون/اورنچ كاش</small>
+    </div>
+    <div class="card" onclick="selectPack(1000)">
+        <h2>1000 Robux</h2>
+        <span class="coins">360 Coins</span>
+        <span class="price">~315 جنيه</span>
+        <small>فودافون/اورنچ كاش</small>
+    </div>
+</main>
+
+<section class="order hidden" id="orderForm">
+    <div class="order-container">
+        <h3>📝 تفاصيل الطلب</h3>
+        <div id="packInfo"></div>
+        
+        <div class="payment-details">
+            <p><strong>💳 طريقة الدفع:</strong> فودافون كاش أو اورنچ كاش</p>
+            <p><strong>📱 رقم التحويل:</strong> 01287754157 (عمر محمد)</p>
+            <p class="important-note">❗ يرجى حفظ إيصال الدفع أو أخذ سكرين شوت للإيصال</p>
+        </div>
+        
+        <div class="form-group">
+            <input type="text" id="username" placeholder="اسم مستخدم Roblox">
+            <input type="text" id="contact" placeholder="رقم هاتفك للتواصل">
+            
+            <select id="payment-method">
+                <option value="">اختر طريقة الدفع</option>
+                <option value="vodafone">فودافون كاش</option>
+                <option value="orange">اورنچ كاش</option>
+            </select>
+            
+            <textarea id="note" placeholder="ملاحظات إضافية (رقم العملية، وقت التحويل...)"></textarea>
+            
+            <div class="form-buttons">
+                <button class="back-btn" onclick="goBack()">← العودة</button>
+                <button class="submit-btn" onclick="sendOrder()">✅ تأكيد الطلب</button>
+            </div>
+            
+            <div id="msg" class="message"></div>
+        </div>
+    </div>
+</section>
+
+<!-- زر الأدمن -->
+<button id="adminBtn" onclick="toggleAdmin()">⚙️</button>
+
+<!-- لوحة الأدمن -->
+<section class="admin-panel hidden" id="adminPanel">
+    <div class="admin-container">
+        <div class="admin-header">
+            <h2>🔧 لوحة تحكم الأدمن</h2>
+            <button class="close-btn" onclick="closeAdmin()">✕ إغلاق</button>
+        </div>
+        
+        <!-- قسم تسجيل الدخول -->
+        <div id="loginSection">
+            <div class="login-box">
+                <h3>🔐 تسجيل الدخول</h3>
+                <input type="password" id="adminPass" placeholder="كلمة مرور الأدمن">
+                <button onclick="loginAdmin()">🚪 دخول</button>
+                <div id="adminMsg" class="admin-message"></div>
+            </div>
+        </div>
+        
+        <!-- قسم لوحة التحكم (يظهر بعد تسجيل الدخول) -->
+        <div id="adminArea" class="hidden">
+            <div class="admin-tools">
+                <button class="logout-btn" onclick="logoutAdmin()">🚪 خروج من لوحة الأدمن</button>
+                <button class="refresh-btn" onclick="loadOrders()">🔄 تحديث</button>
+            </div>
+            
+            <div class="stats-box">
+                <h3>📊 إحصائيات الطلبات</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalOrders">0</span>
+                        <span class="stat-label">إجمالي الطلبات</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="pendingOrders">0</span>
+                        <span class="stat-label">قيد الانتظار</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="completedOrders">0</span>
+                        <span class="stat-label">مكتملة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="vodafoneOrders">0</span>
+                        <span class="stat-label">فودافون كاش</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="orders-table-box">
+                <h3>📋 قائمة الطلبات</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>المستخدم</th>
+                                <th>Robux</th>
+                                <th>Coins</th>
+                                <th>الهاتف</th>
+                                <th>الدفع</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>ملاحظات</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody">
+                            <!-- الطلبات ستحمل هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
